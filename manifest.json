@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Paper Ape: Memecoin Paper Trading",
+  "short_name": "Paper Ape",
+  "version": "1.7.0",
+  "description": "Paper trade memecoins on axiom.trade with fake SOL. Prices come on-chain about once a second. Never touches your wallet.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://solana-rpc.publicnode.com/*",
+    "https://api.dexscreener.com/*",
+    "https://lite-api.jup.ag/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://axiom.trade/*"],
+      "js": ["format.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Paper Ape",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "paper-ape@paper-ape",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

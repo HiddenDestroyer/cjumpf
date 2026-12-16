@@ -1,0 +1,71 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Ape · Share PnL</title>
+<link rel="icon" href="icons/icon-32.png">
+<style>
+  :root { color-scheme: dark; --bg: #0c0c10; --panel: #16161c; --line: #2a2b34; --text: #f2f2f5; --muted: #8a8c9c; --blue: #536fff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.4 Inter, system-ui, sans-serif; padding: 28px 16px 48px; }
+  main { max-width: 920px; margin: 0 auto; display: grid; gap: 18px; }
+  h1 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 28px; height: 28px; border-radius: 7px; }
+  canvas { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; background: #000; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+  .label { color: var(--muted); font-size: 12px; }
+  .bgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .bg { position: relative; aspect-ratio: 3 / 2; border-radius: 9px; overflow: hidden; border: 2px solid transparent;
+    background: #000; cursor: pointer; padding: 0; color: var(--text); }
+  .bg.on { border-color: var(--blue); }
+  .bg canvas, .bg img, .bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+  .bg span { position: absolute; left: 6px; bottom: 5px; font-size: 11px; font-weight: 600; text-shadow: 0 1px 3px #000; }
+  .bg.add { display: grid; place-items: center; border: 2px dashed var(--line); background: transparent; color: var(--muted); font-size: 12px; text-align: center; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  label.f { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+  input[type=text] { height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: #0f0f14; color: var(--text); font: inherit; width: 220px; }
+  input[type=text]:focus { outline: 0; border-color: var(--blue); }
+  button.btn { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: #1f2029; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  button.btn:hover { border-color: #3b3d4a; }
+  button.btn.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.btn:disabled { opacity: .5; cursor: default; }
+  .msg { color: var(--muted); min-height: 1.4em; }
+  .msg.err { color: #f0567f; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { height: 32px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: #262734; color: var(--text); }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="icons/icon-32.png" alt=""> Share your PnL</h1>
+  <canvas id="card" width="1200" height="800"></canvas>
+
+  <div class="box">
+    <div class="label">Background</div>
+    <div class="bgs" id="bgs"></div>
+  </div>
+
+  <div class="box">
+    <div class="row">
+      <label class="f">Name on card<input type="text" id="handle" maxlength="24" placeholder="@yourname"></label>
+      <button class="btn" id="avatarBtn" type="button">Profile picture…</button>
+      <button class="btn" id="avatarClear" type="button">Remove picture</button>
+      <span class="seg" id="unit"><button type="button" data-unit="sol" class="on">SOL</button><button type="button" data-unit="usd">USD</button></span>
+    </div>
+    <div class="row">
+      <button class="btn main" id="download" type="button">Download</button>
+      <button class="btn" id="copy" type="button">Copy image</button>
+      <span class="msg" id="msg"></span>
+    </div>
+  </div>
+  <input type="file" id="bgFile" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm">
+  <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/gif,image/webp">
+</main>
+<script src="format.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

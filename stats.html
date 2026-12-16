@@ -1,0 +1,65 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Ape · Stats</title>
+<link rel="icon" href="icons/icon-32.png">
+<style>
+  :root { color-scheme: dark; --bg: #0c0c10; --panel: #15161c; --line: #262833; --grid: #1e2029; --text: #f2f2f5; --soft: #b9bac6;
+    --muted: #7d8091; --up: #33e2ab; --down: #f0567f; --series: #7d8fff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 Inter, system-ui, sans-serif; padding: 28px 16px 56px; }
+  main { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  h1 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex: 1; }
+  h1 img { width: 28px; height: 28px; border-radius: 7px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--soft); }
+  select { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; }
+  .tile .k { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 24px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .tile .s { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 280px; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: #0b0b0f; border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.5); display: none; }
+  .tip b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tip span { color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--grid); font-size: 13px; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.r, th.r { text-align: right; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  details table { margin-top: 8px; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="icons/icon-32.png" alt=""> Your paper trading stats</h1>
+    <select id="wallet" aria-label="Wallet"></select>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <div class="box">
+    <h2>Profit from closed trades over time (SOL)</h2>
+    <div class="chart" id="chart"></div>
+    <div class="note" id="chartNote"></div>
+    <details><summary>Show as table</summary><table id="chartTable"></table></details>
+  </div>
+  <div class="cols">
+    <div class="box"><h2>Best trades</h2><table id="best"></table></div>
+    <div class="box"><h2>Worst trades</h2><table id="worst"></table></div>
+  </div>
+</main>
+<script src="format.js"></script>
+<script src="stats.js"></script>
+</body>
+</html>

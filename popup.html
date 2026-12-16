@@ -1,0 +1,114 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paper Ape</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 360px; background: #0c0d0f; color: #d9d6cf;
+    font: 11px/1.4 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; }
+  .num { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  header { padding: 12px 12px 10px; }
+  .brand { font-weight: 700; color: #ece6d6; font-size: 12px; }
+  .brand { display: flex; align-items: center; gap: 7px; }
+  .brand .mark { width: 20px; height: 20px; border-radius: 5px; }
+  .brand span { color: #6f727b; font-weight: 400; }
+  .brand .ptag { font-size: 9px; font-weight: 700; letter-spacing: .06em; color: #f0b90b; background: rgba(240,185,11,.12);
+    border: 1px solid rgba(240,185,11,.3); border-radius: 3px; padding: 1px 4px; margin-right: 4px; }
+  .equity { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin-top: 6px; color: #ece6d6; }
+  .equity small { font-size: 12px; color: #6f727b; font-weight: 400; }
+  .line { display: flex; gap: 14px; color: #6f727b; margin-top: 2px; }
+  .line b { font-weight: 500; }
+  nav { display: flex; gap: 14px; padding: 0 12px; border-bottom: 1px solid #1c1e23; }
+  nav button { all: unset; cursor: pointer; padding: 6px 0; color: #6f727b; border-bottom: 1px solid transparent; margin-bottom: -1px; }
+  nav button.on { color: #ece6d6; border-color: #ece6d6; }
+  section { max-height: 400px; overflow-y: auto; }
+  section[hidden] { display: none; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 8px 12px; border-bottom: 1px solid #16171b; }
+  .item a { color: #ece6d6; font-weight: 600; text-decoration: none; }
+  .item a:hover { text-decoration: underline; }
+  .dim { color: #6f727b; }
+  .r { text-align: right; }
+  .up { color: #4fd18b; } .down { color: #f0646a; }
+  .tag { font: 600 9px ui-monospace, Menlo, monospace; letter-spacing: .06em; margin-right: 4px; }
+  .empty { color: #6f727b; padding: 28px 12px; text-align: center; }
+  .dump { all: unset; cursor: pointer; color: #6f727b; border: 1px solid #25272d; border-radius: 3px; padding: 2px 6px;
+    font: 10px ui-monospace, Menlo, monospace; }
+  .dump:hover { color: #f0646a; border-color: #f0646a; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px; }
+  label { display: grid; gap: 3px; color: #6f727b; }
+  label.wide { grid-column: 1 / -1; }
+  input { all: unset; padding: 5px 7px; border: 1px solid #25272d; border-radius: 3px; color: #ece6d6;
+    font: 11px ui-monospace, Menlo, monospace; box-sizing: border-box; width: 100%; min-width: 0; }
+  input:focus { border-color: #6f727b; }
+  .hint { grid-column: 1 / -1; color: #4a4d55; margin-top: -4px; }
+  .buttons { grid-column: 1 / -1; display: flex; gap: 6px; }
+  .buttons button { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 6px; border-radius: 3px; border: 1px solid #25272d; }
+  .buttons .save { color: #0c0d0f; background: #ece6d6; border-color: #ece6d6 !important; font-weight: 600; }
+  .buttons .wipe { color: #f0646a; }
+  .wipe:hover { border-color: #f0646a !important; }
+  #msg { grid-column: 1 / -1; min-height: 14px; }
+  .top { display: flex; align-items: center; gap: 6px; }
+  .top .brand { flex: 1; }
+  select, .ghost { all: unset; cursor: pointer; border: 1px solid #25272d; border-radius: 3px; padding: 3px 6px; color: #ece6d6; font-size: 11px; }
+  select { max-width: 120px; }
+  select option { background: #0c0d0f; }
+  .ghost:hover, select:hover { border-color: #6f727b; }
+  .acts { display: flex; gap: 4px; justify-content: flex-end; }
+  .tag.lim { color: #7d8fff; }
+  .sub { grid-column: 1 / -1; color: #ece6d6; font-weight: 600; margin-top: 4px; }
+  .x { all: unset; cursor: pointer; color: #6f727b; padding: 0 4px; }
+  .x:hover { color: #f0646a; }
+  .err { color: #f0646a; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand"><img src="icons/icon-32.png" alt="" class="mark"> Paper Ape</div>
+      <select id="wallet" title="Switch wallet"></select>
+      <button class="ghost" id="stats" type="button">Stats</button>
+    </div>
+    <div class="equity num" id="equity">—</div>
+    <div class="line num">
+      <span>cash <b id="cash">—</b></span>
+      <span>open <b id="upnl">—</b></span>
+      <span>closed <b id="rpnl">—</b></span>
+    </div>
+  </header>
+  <nav>
+    <button data-tab="bags" class="on">Bags</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="trades">Trades</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <section id="bags"></section>
+  <section id="orders" hidden></section>
+  <section id="trades" hidden></section>
+  <section id="settings" hidden>
+    <form id="form">
+      <div class="sub">This wallet</div>
+      <label>Wallet name<input name="walletName" type="text" maxlength="16" placeholder="Main"></label>
+      <label>Balance (SOL)<input name="balance" type="number" step="any" min="0"></label>
+      <div class="sub">All wallets</div>
+      <label>Fee %<input name="feePct" type="number" step="any" min="0" max="50"></label>
+      <label>Extra slippage %<input name="slippagePct" type="number" step="any" min="0" max="50"></label>
+      <label>Priority fee (SOL)<input name="priorityFee" type="number" step="any" min="0" max="1"></label>
+      <label class="wide">Solana RPC URL (optional)<input name="rpcUrl" type="url" placeholder="https://solana-rpc.publicnode.com"></label>
+      <div class="hint">The public RPC is fine for casual use. If you get rate limited, paste a free Helius or QuickNode URL.</div>
+      <div class="buttons">
+        <button type="submit" class="save">Save</button>
+        <button type="button" class="wipe" id="reset">Reset this wallet</button>
+      </div>
+      <div class="buttons">
+        <button type="button" id="newWallet">New wallet</button>
+        <button type="button" class="wipe" id="deleteWallet">Delete this wallet</button>
+      </div>
+      <div id="msg"></div>
+    </form>
+  </section>
+  <script src="format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
